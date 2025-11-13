@@ -182,16 +182,6 @@
   <citation>
     <layout suffix="." delimiter="; ">
       <choose>
-        <if type="article-journal" match="any">
-          <group delimiter=" " prefix=" ">
-            <text macro="author" text-case="uppercase"/>
-            <text macro="title" prefix=" «" suffix="», "/>
-            <text macro="container" font-style="italic"/>
-            <text macro="volref"/>
-            <text macro="date" prefix="(" suffix=")"/>
-            <text macro="pageno"/>
-          </group>
-        </if>
         <if position="subsequent">
           <group delimiter=", ">
             <text macro="author-short"/>
@@ -199,48 +189,62 @@
             <text macro="pageref"/>
           </group>
         </if>
+
         <else>
-          <group delimiter=" ">
-            <group delimiter=", "/>
-            <group>
-              <choose>
-                <else-if type="chapter paper-conference" match="any">
-                  <group delimiter=", " prefix=" ">
-                    <text macro="container"/>
-                    <text macro="publisher"/>
-                    <text macro="pageno"/>
-                  </group>
-                </else-if>
-                <else-if type="book" match="any">
-                  <group delimiter=" ">
-                    <group delimiter=", " prefix=", ">
-                      <text macro="volumes"/>
-                      <text macro="edition"/>
-                    </group>
-                    <group delimiter=", " prefix=" ">
-                      <text macro="publisher"/>
-                      <text macro="volume"/>
-                    </group>
-                  </group>
-                </else-if>
-                <else-if type="thesis" match="any">
-                  <group delimiter=", " prefix=" ">
-                    <text variable="container-title"/>
-                    <text variable="genre"/>
-                    <group delimiter=" ">
-                      <text macro="publisher"/>
-                      <date form="text" date-parts="year-month-day" variable="issued"/>
-                    </group>
-                  </group>
-                </else-if>
-                <else>
-                  <text macro="publisher"/>
-                  <text macro="date" prefix="(" suffix=")"/>
-                </else>
-              </choose>
+          <if type="article-journal" match="any">
+            <group delimiter=" " prefix=" ">
+              <text macro="author" text-case="uppercase"/>
+              <text macro="title" prefix=" «" suffix="», "/>
+              <text macro="container" font-style="italic"/>
+              <text macro="volref"/>
+              <text macro="date" prefix="(" suffix=")"/>
+              <text macro="pageno"/>
             </group>
-            <text macro="pageref" prefix=" "/>
-          </group>
+          </if>
+          <else>
+            <group delimiter=" ">
+              <text macro="author" text-case="uppercase" suffix=", "/>
+              <text macro="title"/>
+              <group>
+                <choose>
+                  <if type="chapter paper-conference" match="any">
+                    <group delimiter=", " prefix=" ">
+                      <text macro="container"/>
+                      <text macro="publisher"/>
+                      <text macro="pageno"/>
+                    </group>
+                  </if>
+                  <else-if type="book" match="any">
+                    <group delimiter=" ">
+                      <group delimiter=", " prefix=", ">
+                        <text macro="volumes"/>
+                        <text macro="edition"/>
+                      </group>
+                      <group delimiter=", " prefix=" ">
+                        <text macro="publisher"/>
+                        <text macro="volume"/>
+                      </group>
+                    </group>
+                  </else-if>
+                  <else-if type="thesis" match="any">
+                    <group delimiter=", " prefix=" ">
+                      <text variable="container-title"/>
+                      <text variable="genre"/>
+                      <group delimiter=" ">
+                        <text macro="publisher"/>
+                        <date form="text" date-parts="year-month-day" variable="issued"/>
+                      </group>
+                    </group>
+                  </else-if>
+                  <else>
+                    <text macro="publisher"/>
+                    <text macro="date" prefix="(" suffix=")"/>
+                  </else>
+                </choose>
+              </group>
+              <text macro="pageref" prefix=" "/>
+            </group>
+          </else>
         </else>
       </choose>
     </layout>
