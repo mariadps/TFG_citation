@@ -1,6 +1,5 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <style class="note" version="1.0" names-delimiter="" page-range-format="chicago" demote-non-dropping-particle="sort-only" default-locale="es-ES" xmlns="http://purl.org/net/xbiblio/csl">
-  <!-- This style was edited with the Visual CSL Editor (https://editor.citationstyles.org/visualEditor/) -->
   <info>
     <title>FTG DERECHO UAM</title>
     <title-short>CUP</title-short>
@@ -189,63 +188,64 @@
             <text macro="pageref"/>
           </group>
         </if>
-
         <else>
-          <if type="article-journal" match="any">
-            <group delimiter=" " prefix=" ">
-              <text macro="author" text-case="uppercase"/>
-              <text macro="title" prefix=" «" suffix="», "/>
-              <text macro="container" font-style="italic"/>
-              <text macro="volref"/>
-              <text macro="date" prefix="(" suffix=")"/>
-              <text macro="pageno"/>
-            </group>
-          </if>
-          <else>
-            <group delimiter=" ">
-              <text macro="author" text-case="uppercase" suffix=", "/>
-              <text macro="title"/>
-              <group>
-                <choose>
-                  <if type="chapter paper-conference" match="any">
-                    <group delimiter=", " prefix=" ">
-                      <text macro="container"/>
-                      <text macro="publisher"/>
-                      <text macro="pageno"/>
-                    </group>
-                  </if>
-                  <else-if type="book" match="any">
-                    <group delimiter=" ">
-                      <group delimiter=", " prefix=", ">
-                        <text macro="volumes"/>
-                        <text macro="edition"/>
-                      </group>
-                      <group delimiter=", " prefix=" ">
-                        <text macro="publisher"/>
-                        <text macro="volume"/>
-                      </group>
-                    </group>
-                  </else-if>
-                  <else-if type="thesis" match="any">
-                    <group delimiter=", " prefix=" ">
-                      <text variable="container-title"/>
-                      <text variable="genre"/>
-                      <group delimiter=" ">
-                        <text macro="publisher"/>
-                        <date form="text" date-parts="year-month-day" variable="issued"/>
-                      </group>
-                    </group>
-                  </else-if>
-                  <else>
-                    <text macro="publisher"/>
-                    <text macro="date" prefix="(" suffix=")"/>
-                  </else>
-                </choose>
+          <choose>
+            <if type="article-journal" match="any">
+              <group delimiter=" " prefix=" ">
+                <text macro="author" text-case="uppercase"/>
+                <text macro="title" prefix=" «" suffix="», "/>
+                <text macro="container" font-style="italic"/>
+                <text macro="volref"/>
+                <text macro="date" prefix="(" suffix=")"/>
+                <text macro="pageno"/>
               </group>
-              <text macro="pageref" prefix=" "/>
-            </group>
+            </if>
+            <else>
+              <group delimiter=" ">
+                <text macro="author" text-case="uppercase" suffix=", "/>
+                <text macro="title"/>
+                <group>
+                  <choose>
+                    <if type="chapter paper-conference" match="any">
+                      <group delimiter=", " prefix=" ">
+                        <text macro="container"/>
+                        <text macro="publisher"/>
+                        <text macro="pageno"/>
+                      </group>
+                    </if>
+                    <else-if type="book" match="any">
+                      <group delimiter=" ">
+                        <group delimiter=", " prefix=", ">
+                          <text macro="volumes"/>
+                          <text macro="edition"/>
+                        </group>
+                        <group delimiter=", " prefix=" ">
+                          <text macro="publisher"/>
+                          <text macro="volume"/>
+                        </group>
+                      </group>
+                    </else-if>
+                    <else-if type="thesis" match="any">
+                      <group delimiter=", " prefix=" ">
+                        <text variable="container-title"/>
+                        <text variable="genre"/>
+                        <group delimiter=" ">
+                          <text macro="publisher"/>
+                          <date form="text" date-parts="year-month-day" variable="issued"/>
+                        </group>
+                      </group>
+                    </else-if>
+                    <else>
+                      <text macro="publisher"/>
+                      <text macro="date" prefix="(" suffix=")"/>
+                    </else>
+                  </choose>
+                </group>
+                <text macro="pageref" prefix=" "/>
+              </group>
+            </else>
+          </choose>
           </else>
-        </else>
       </choose>
     </layout>
   </citation>
